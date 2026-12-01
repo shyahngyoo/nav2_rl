@@ -1,0 +1,166 @@
+# 未来自研四足的真实部署配置模板。
+# null 表示必须通过训练契约、机械标定、硬件手册或安全测试确定，解析器会拒绝
+# 使用未填写的模板。不要把其他机器人或仿真环境的数值直接复制到实机配置。
+
+schema_version: 1
+
+robot:
+  name: custom_quadruped
+  # 如自研 URDF 使用不同名称，必须同时修改这里和 motors.joints 的顺序。
+  joint_names:
+    - FL_hip_joint
+    - FL_thigh_joint
+    - FL_calf_joint
+    - FR_hip_joint
+    - FR_thigh_joint
+    - FR_calf_joint
+    - RL_hip_joint
+    - RL_thigh_joint
+    - RL_calf_joint
+    - RR_hip_joint
+    - RR_thigh_joint
+    - RR_calf_joint
+  # 由自研机器人训练配置和站姿确定 [rad]。
+  default_angles:
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+    - null
+  # 必须与训练时 control.action_scale 完全一致。
+  action_scale: null
+  # Primuus 高度策略改用 num_one_step_obs: 46 与 num_obs: 276。
+  num_one_step_obs: 45
+  history_length: 6
+  num_obs: 270
+
+policy:
+  backend: onnx
+  # 相对路径以 src/controller/rl 为基准，也可以填写绝对路径。
+  model_path: null
+  # Primuus 高度策略填写 num_observations: 276。
+  num_observations: 270
+  num_actions: 12
+  frequency_hz: 50.0
+  # 必须从该 ONNX 对应的训练配置中填写。
+  clip_observations: null
+  clip_actions: null
+  observation_scales:
+    angular_velocity: null
+    dof_position: null
+    dof_velocity: null
+    # Primuus 高度策略填写 command: [2.0, 2.0, 0.25, 2.0]。
+    command:
+      - null
+      - null
+      - null
+
+motors:
+  backend: unitree_m8010
+  # 根据最终 USB-RS485 拓扑增删总线；设备使用稳定的 udev 符号链接。
+  buses:
+    - name: bus_0
+      device: null
+      baud_rate: null
+  # motor_id 在同一总线上必须唯一。所有角度和增益均以关节轴为基准。
+  # gear_ratio 是电机内置减速比，GO-M8010-6 为 6.33。
+  # external_gear_ratio 是电机输出轴到关节轴的外置减速比。省略时默认为 1.0。
+  # Primuus 的髋和大腿填 1.0，四膝按机械确认的齿轮传动比填写。
+  joints:
+    - {joint_name: FL_hip_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: FL_thigh_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: FL_calf_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: null, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: FR_hip_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: FR_thigh_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: FR_calf_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: null, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: RL_hip_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: RL_thigh_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: RL_calf_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: null, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: RR_hip_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: RR_thigh_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: 1.0, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+    - {joint_name: RR_calf_joint, bus: bus_0, motor_id: null, direction: null, zero_offset_rad: null, gear_ratio: 6.33, external_gear_ratio: null, position_limits_rad: [null, null], max_target_step_rad: null, kp: null, kd: null}
+  io_frequency_hz: null
+  state_timeout_s: null
+  # 可省略。空帧或 CRC 错误当场重试，最终仍失败时只允许复用已有且未超龄的反馈。
+  # max_frame_retries: 1
+  # max_consecutive_errors: 5
+
+imu:
+  backend: yesense_yis130
+  # 使用稳定的 udev 符号链接，不依赖 ttyUSB 编号。
+  device: null
+  baud_rate: null
+  # Yesense 私有 UART 协议依次输出 q0、q1、q2、q3，q0 为实部。
+  quaternion_order: wxyz
+  # 通过安装方向标定得到 IMU 坐标系到机身坐标系旋转。
+  mounting_quaternion_wxyz: null
+  # Yesense 私有 UART 协议的角速度原始单位为 deg/s，后端统一转成 rad/s。
+  angular_velocity_unit: deg/s
+  state_timeout_s: null
+
+safety:
+  # 以下阈值必须通过硬件能力、台架试验和逐级放权确定。
+  max_state_age_s: null
+  # 可省略。默认沿用 max_state_age_s，只控制电机与 IMU 的相位差。
+  # max_source_skew_s: 0.05
+  max_motor_temperature_c: null
+  max_abs_roll_pitch_rad: null
+  max_policy_inference_time_s: null
+  fault_action: safe_stop
+
+runtime:
+  # 站姿过渡时间必须在吊架和低增益条件下验证。
+  move_to_default_duration_s: null
+  history_warmup_frames: 6
+  shutdown_timeout_s: 1.0
+
+# 导航进程可用 --udp-listen :15000 传入一包 UTF-8 JSON，例如
+# {"vx":0.4,"vy":0.0,"yaw":0.0,"height":0.185}（Primuus），或 {"stop":true}。
+# --udp-timeout 默认 0.25 秒，超时归零速度并保留最近的合法身高。
+keyboard:
+  # Primuus 高度策略的默认档位为 0.28 m / 0.185 m，过渡速度 0.10 m/s。
+  # 可用 height_command: {default: 0.28, crouch: 0.185, transition_rate: 0.10} 显式配置。
+  bindings:
+    forward: KEY_W
+    backward: KEY_S
+    left: KEY_A
+    right: KEY_D
+    turn_left: KEY_Q
+    turn_right: KEY_E
+    stop: KEY_SPACE
+    # Primuus 高度策略启用 crouch_toggle: KEY_C
+    enable: KEY_F
+    disable: KEY_I
+    speed_low: KEY_1
+    speed_medium: KEY_2
+    speed_high: KEY_3
+    reset_sim: KEY_R
+    print_status: KEY_P
+  # 由训练命令范围确定，不可沿用其他机器人或临时调试数值。
+  command_limits:
+    - null
+    - null
+    - null
+  # 按对应策略的命令包络填写；按档位限制 XY 模长，yaw 独立限幅。
+  # 当前Primuus五模式策略需额外在keyboard下填写motion_limits映射：
+  #   backward: 1.0, diagonal: 1.0, moving_turn: 1.0（均为m/s）
+  # 当前Primuus的command_limits为[2.0, 1.0, 1.0]，max_translation_speed为2.0。
+  # 2 m/s只适用于纯前进；训练其余平移/边走边转上限为1 m/s，转向上限为1 rad/s。
+  # 使用四档时增加bindings.speed_max: KEY_4，speed_levels改为[0.25, 0.5, 0.75, 1.0]，
+  # 并填写backward_speed_levels: [0.5, 0.5, 1.0, 1.0]；其余硬件字段仍须实物标定。
+  # 部署可选command_transition映射（默认关闭）；当前训练命令直接切换，并无此过渡：
+  # enabled: true, acceleration: 3.0, deceleration: 4.0, braking_deceleration: 6.0,
+  # yaw_acceleration: 3.0, yaw_braking: 4.0, transition_speed: 1.0。
+  max_translation_speed: null
+  speed_levels:
+    - 0.25
+    - 0.5
+    - 1.0
+  default_speed_level: 1

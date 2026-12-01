@@ -1,0 +1,33 @@
+<mujoco model="primuus acceptance flat scene">
+  <!--
+    晨间 Sim2Sim 严苛验收专用平地场景。
+    本体直接引用未简化的 primuus_cad.xml；本文件只增加地面/光照/相机，
+    不修改原机器人 XML、原 scene_flat.xml 或任何共享模型参数。
+  -->
+  <include file="primuus_cad.xml" />
+
+  <statistic center="0 0 0.15" extent="1.2" />
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0" />
+    <rgba haze="0.15 0.2 0.25 1" />
+    <global azimuth="135" elevation="-20" />
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.4 0.5" rgb2="0.05 0.07 0.1"
+      width="512" height="3072" />
+    <texture type="2d" name="accept_flat_ground" builtin="checker" mark="edge"
+      rgb1="0.22 0.26 0.3" rgb2="0.14 0.18 0.2" markrgb="0.7 0.75 0.8"
+      width="300" height="300" />
+    <material name="accept_flat_ground" texture="accept_flat_ground" texuniform="true"
+      texrepeat="5 5" reflectance="0.1" />
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.0" dir="0 0 -1" directional="true" />
+    <!-- 与 scene_flat.xml 相同的地面接触假设；地面不属于机器人机械模型。 -->
+    <geom name="floor" type="plane" size="0 0 0.05" material="accept_flat_ground"
+      friction="0.8 0.005 0.0001" condim="3" margin="0.001" solref="0.002 1" />
+  </worldbody>
+</mujoco>

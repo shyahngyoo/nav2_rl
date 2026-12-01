@@ -1,0 +1,73 @@
+# 四腿串口与方向映射。map_all_legs.py 识别 + 逐电机单动复核。
+# RR：hip=6/-, thigh=5/+, calf=0/+（2026-11-29 实测确认）。
+# 2026-11-29 16:0x 重插 UART 后端口顺序变化：if00=RL, if01=FL, if02=FR, if03=RR。
+format: primuus_hardware_constants_v1
+knee_external_gear_ratio: 1.8924955405775354
+legs:
+  FL:
+    device: /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTC2XCKY-if01-port0
+    joints:
+      hip:
+        motor_id: 2
+        direction: -1
+      thigh:
+        motor_id: 0
+        direction: -1
+      calf:
+        motor_id: 1
+        direction: -1
+  FR:
+    device: /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTC2XCKY-if02-port0
+    joints:
+      hip:
+        motor_id: 7
+        direction: 1
+      thigh:
+        motor_id: 1
+        direction: 1
+      calf:
+        motor_id: 0
+        direction: 1
+  RL:
+    device: /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTC2XCKY-if00-port0
+    joints:
+      hip:
+        motor_id: 4
+        direction: 1
+      thigh:
+        motor_id: 3
+        direction: -1
+      calf:
+        motor_id: 0
+        direction: -1
+  RR:
+    device: /dev/serial/by-id/usb-FTDI_USB__-__Serial_Converter_FTC2XCKY-if03-port0
+    joints:
+      hip:
+        motor_id: 6
+        direction: -1
+      thigh:
+        motor_id: 5
+        direction: 1
+      calf:
+        motor_id: 0
+        direction: 1
+knee_measurement:
+  leg: FL
+  motor_id: 1
+  method: mean of two folded endpoint medians against the extended endpoint median
+  folded_rotor_rad: 16.308266639709473
+  extended_rotor_rad: -6.271886825561523
+  stops_rad:
+  - -2.7227
+  - -0.8378
+  folded_samples_rotor_rad:
+  - 16.218624114990234
+  - 16.39790916442871
+  direction_from_motion: -1
+  outbound_external_ratio: 1.884982390654166
+  return_external_ratio: 1.9000086905009048
+  sources:
+  - primuus_FL_knee_folded_20261128_222832_214305.json
+  - primuus_FL_knee_extended_20261128_222912_709540.json
+  - primuus_FL_knee_refolded_20261128_222953_539663.json

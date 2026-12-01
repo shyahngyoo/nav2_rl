@@ -1,0 +1,5 @@
+repository=https://github.com/unitreerobotics/unitree_actuator_sdk.git
+commit=5b79a42d81cd69adac1367db79efdb972a898fd1
+commit_date=2025-01-15T12:18:57+08:00
+license=BSD-3-Clause
+binding_api=3
